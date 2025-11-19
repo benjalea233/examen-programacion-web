@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport", content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 - Comprar Pinturas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculo de compras</h1>
+        <form action="{{ url_for('ejercicio1') }}" method="POST" class="form-container">
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="edad">Edad:</label>
+                <input type="number" id="edad" name="edad" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cantidad">Cantidad de tarros de pintura:</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" required>
+            </div>
+
+            <button type="submit" class="btn btn-calculate">Calcular</button>
+            <a href="{{ url_for('index') }}" class="btn btn-back">Volver al Menú</a>
+        </form>
+
+        {% if resultado %}
+        <div class="result-container">
+            <div class="result-item">
+                <span class="label">Nombre del cliente:</span>
+                <span class="value">{{ resultado.nombre }}</span>
+            </div>
+
+            <div class="result-item">
+                <span class="label">Subtotal:</span>
+                <span class="value">${{ "{:,.0f}".format(resultado.total_sin_descuento) }}</span>
+            </div>
+
+            <div class="result-item">
+                <span class="label">Descuento aplicado:</span>
+                <span class="value">${{ (resultado.descuento) }}</span>
+            </div>
+
+            <div class="result-item">
+                <span class="label">Total a pagar:</span>
+                <span class="value">${{ "{:,.0f}".format(resultado.total_con_descuento) }}</span>
+            </div>
+        </div>
+        {% endif %}
+        
+    </div>
+</body>
+</html>
